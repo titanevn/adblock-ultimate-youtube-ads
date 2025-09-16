@@ -1,0 +1,36 @@
+! ### YOUTUBE AD-BLOCKING RULES - CẬP NHẬT 2025 ###
+
+! --- Chặn các tên miền và đường dẫn quảng cáo phổ biến ---
+||youtube.com/api/stats/ads
+||youtube.com/get_ad_break_info
+||youtube.com/pagead/*
+||googleads.g.doubleclick.net/pagead/id
+||googlesyndication.com/pagead/js/adsbygoogle.js
+||googlevideo.com/videoplayback?*ctier*
+||googlevideo.com/videoplayback?*adformat*
+||youtube.com/api/stats/qoe?*adformat*
+||youtube.com/api/stats/atr?*adformat*
+||youtube.com/player/ad_break_hardware_config
+||youtube.com/api/stats/playback?*ad_break*
+
+! --- Ẩn các thành phần quảng cáo trên giao diện (Cosmetic Filtering) ---
+! Ẩn các banner quảng cáo trên trang chủ và trang xem video
+youtube.com##.ytd-display-ad-renderer
+youtube.com##.ytd-video-masthead-ad-v3-renderer
+youtube.com##.ytd-ad-slot-renderer
+youtube.com##.ytp-ad-module
+youtube.com##ytd-in-feed-ad-layout-renderer
+
+! Ẩn các ô quảng cáo trong kết quả tìm kiếm và danh sách đề xuất
+youtube.com##ytd-promoted-sparkles-web-renderer
+youtube.com##ytd-promoted-video-renderer
+
+! Ẩn các khung chứa quảng cáo trống sau khi đã chặn
+youtube.com##.ad-showing
+youtube.com##.video-ads
+youtube.com##tp-yt-paper-dialog.style-scope.ytd-popup-container
+
+! --- Chặn các script theo dõi và quảng cáo ---
+youtube.com##+js(set, yt.config_.openPopupConfig.supportedPopups.adBlockMessageViewModel, false)
+youtube.com##+js(set, playerResponse.adPlacements, undefined)
+youtube.com##+js(set, playerResponse.playerAds, undefined)
